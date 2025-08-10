@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virtual Connect — Room</title>
+  <link rel="stylesheet" href="../css/room.css">
+  <!-- Agora Web SDK (NG) -->
+  <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
+</head>
+<body>
+  <div class="container" id="stream-wrapper">
+    <h2 id="room-title">Room:</h2>
+
+    <div id="video-streams"></div>
+
+    <div id="stream-controls">
+      <button id="mic-btn" class="control-btn">Mic On</button>
+      <button id="camera-btn" class="control-btn">Camera On</button>
+      <button id="leave-btn" class="control-btn leave">Leave</button>
+    </div>
+  </div>
+
+  <script src="../js/room.js"></script>
+</body>
+</html>

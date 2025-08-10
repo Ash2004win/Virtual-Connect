@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virtual Connect — Sign Up</title>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Sign Up</h2>
+    <input id="signup-email" type="email" placeholder="Email" />
+    <input id="signup-password" type="password" placeholder="Password (min 6)" />
+    <button id="signup-btn">Sign Up</button>
+
+    <p>Already have an account? <a href="../index.html">Login</a></p>
+  </div>
+
+  <!-- Firebase compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+
+  <!-- Local JS -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.getElementById('signup-btn').addEventListener('click', () => {
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      if (!email || !password) return alert('Enter email & password');
+      auth.createUserWithEmailAndPassword(email, password)
+        .then(() => { alert('Signup successful — redirecting to Dashboard'); window.location.href = 'dashboard.html'; })
+        .catch(err => alert('Signup failed: ' + err.message));
+    });
+  </script>
+</body>
+</html>
